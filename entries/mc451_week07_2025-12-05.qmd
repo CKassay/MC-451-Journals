@@ -1,0 +1,74 @@
+---
+title: "mc451 Reflection Journal (Week 07, 2025-12-05)"
+format:
+  html: default
+  pdf: default
+params:
+  course: "mc451"
+  week: "07"
+  date: "2025-12-05"
+  word_min: 250
+  word_max: 300
+  p1: 'The chapter opens with the story of John Snow and the Broad Street pump—an example of how sampling can reveal powerful truths about a whole system. Reflect on a time you formed a strong opinion or insight based on a small piece of evidence (e.g., a social media post, a conversation, a single article). Was that sample representative of the broader reality? What does this example teach you about the risks or rewards of inference from a small sample?'
+  p2: 'Imagine you are planning a study on how college students interact with AI tools like ChatGPT. Would you choose a probability sampling method or a non-probability one? Why? Consider your research goals—do you want to generalize to all college students or understand a specific group more deeply? Explain your choice and what trade-offs it involves in terms of access, time, cost, and generalizability.'
+  p3: 'Much of today’s research relies on digital data—tweets, posts, videos, and online surveys. This chapter explains how population bias, self-selection bias, and data availability bias can distort digital research. Choose one of these forms of bias and describe how it might affect a study of online news consumption or streaming habits. What could a researcher do to acknowledge or reduce that bias?'
+---
+**Course:** mc451  |  **Week/Chapter:** 07  |  **Date:** 2025-12-05
+
+
+## Choose **one** prompt to answer
+
+
+> **Prompt B:** `r params$p2`
+
+
+---
+
+## Response
+
+<!-- RESPONSE-START -->
+If I were planning a study on how college students interact with AI tools like ChatGPT, I would lean toward a non-probability sampling method, specifically purposive or convenience sampling. The primary reason is that my research goal would be to gain a deeper understanding of how particular groups of students—perhaps those in technology-related majors or those already using AI tools regularly—engage with these systems. Non-probability sampling allows me to deliberately select participants who are most relevant to the research questions, ensuring richer insights into behaviors, attitudes, and challenges within a targeted population.
+The trade-offs, however, are significant. Non-probability sampling limits generalizability; findings cannot confidently be extended to all college students because the sample is not representative of the broader population. Yet, this approach offers advantages in terms of access, time, and cost. Recruiting participants from specific classes, student organizations, or online forums is far more feasible than attempting to construct a random sample across multiple institutions. It also reduces logistical barriers, since probability sampling often requires large-scale coordination, institutional permissions, and substantial funding.
+On the other hand, if my research goal were to make claims about the overall student population—for example, estimating the percentage of students who use ChatGPT weekly—then a probability sampling method would be necessary. That approach would enhance validity and generalizability but would demand more resources, time, and institutional cooperation.
+Ultimately, the choice reflects a balance: non-probability sampling sacrifices representativeness but enables practical, in-depth exploration of specific groups, while probability sampling strengthens generalizability at the expense of efficiency. For exploratory research into nuanced interactions, non-probability sampling provides the most pragmatic path forward.
+<!-- RESPONSE-END -->
+
+---
+
+## Word Count & Range Check
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+get_response_text <- function() {
+  f <- knitr::current_input()
+  if (is.null(f) || !file.exists(f)) return("")
+  x <- readLines(f, warn = FALSE)
+  # Find the lines that EXACTLY match the start/end markers
+  s <- grep("^<!-- RESPONSE-START -->$", x)
+  e <- grep("^<!-- RESPONSE-END -->$", x)
+  if (length(s) != 1 || length(e) != 1 || e <= s) return("")
+  paste(x[(s + 1L):(e - 1L)], collapse = "\n")
+}
+count_words <- function(txt) {
+  # Remove code blocks and inline code before counting
+  txt <- gsub("```[\\s\\S]*?```", " ", txt, perl = TRUE)
+  txt <- gsub("`[^`]*`", " ", txt, perl = TRUE)
+  # Keep letters, numbers, spaces, hyphens, and apostrophes
+  txt <- gsub("[^\\p{L}\\p{N}\\s'-]", " ", txt, perl = TRUE)
+  # Split by whitespace and count non-empty words
+  words <- unlist(strsplit(txt, "\\s+", perl = TRUE))
+  words <- words[nzchar(words)]
+  length(words)
+}
+txt <- get_response_text()
+n <- count_words(txt)
+minw <- as.integer(params$word_min)
+maxw <- as.integer(params$word_max)
+in_range <- n >= minw && n <= maxw
+cat(sprintf("**Word count:** %d  \n", n))
+cat(sprintf("**Required range (%s):** %d–%d words  \n",
+            toupper(params$course), minw, maxw))
+cat(if (in_range) "**Status:** ✅ In range\n" else "**Status:** ❌ Out of range\n")
+```

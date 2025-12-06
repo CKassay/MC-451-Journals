@@ -1,0 +1,34 @@
+project:
+  type: book
+  output-dir: _book
+  pre-render: scripts/update-chapters.R
+book:
+  title: Course Journal
+  author: YOUR NAME
+  date: today
+  downloads:
+  - pdf
+  - epub
+  chapters:
+  - index.qmd
+  - entries/mc451_week02_2025-09-25.qmd
+  - entries/mc451_week03_2025-09-25.qmd
+  - entries/mc451_week04_2025-09-26.qmd
+  - entries/mc451_week05_2025-09-26.qmd
+  - entries/mc451_week06_2025-09-26.qmd
+  - entries/mc451_week07_2025-12-05.qmd
+  - entries/mc451_week08_2025-12-05.qmd
+  - entries/mc451_week09_2025-12-05.qmd
+  - entries/mc451_week10_2025-12-05.qmd
+  - entries/mc451_week11_2025-12-05.qmd
+  - entries/mc451_week12_2025-12-05.qmd
+  - entries/mc451_week13_2025-12-05.qmd
+  - entries/mc451_week14_2025-12-05.qmd
+format:
+  html:
+    toc: true
+    number-sections: true
+    css: assets/styles.scss
+  pdf:
+    toc: true
+    number-sections: true

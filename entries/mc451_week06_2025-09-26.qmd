@@ -1,0 +1,72 @@
+---
+title: "mc451 Reflection Journal (Week 06, 2025-09-26)"
+format:
+  html: default
+  pdf: default
+params:
+  course: "mc451"
+  week: "06"
+  date: "2025-09-26"
+  word_min: 250
+  word_max: 300
+  p1: 'Think of a broad media-related topic you’ve been curious about—something like influencer culture, algorithmic feeds, or news bias. Now, imagine you’re preparing to research this topic. Would you start with a research question or a hypothesis? Why? Reflect on how much you already know (or don’t know) about the topic, and how that affects whether exploration or prediction is the better fit.'
+  p2: 'This chapter outlines five criteria for strong research questions and hypotheses: clarity, grounding in literature, researchability, clear identification of variables or phenomena, and significance. Choose one of these criteria and explain why it seems especially important to you as a beginner researcher. Then, critique a question or hypothesis (real or imagined) that fails to meet this criterion. What makes it fall short?'
+  p3: 'The chapter emphasized that your research question or hypothesis should directly shape the method you choose. Why do you think that connection is so important? Choose one method (e.g., experiment, interview, content analysis) and describe what kind of research question or hypothesis best fits that method. Use your own topic or one discussed in the chapter as an example.'
+---
+**Course:** mc451  |  **Week/Chapter:** 06  |  **Date:** 2025-09-26
+
+
+## Choose **one** prompt to answer
+
+> **Prompt A:** `r params$p1`
+
+`
+
+---
+
+## Response
+
+<!-- RESPONSE-START -->
+When preparing to research the topic of news bias, I would begin with a research question rather than a hypothesis. News bias is a complex and multifaceted issue that varies across platforms, political contexts, and audience perceptions. While I have a general understanding that media outlets may frame stories differently depending on their ideological leanings or target demographics, I do not yet have enough specific knowledge to make a confident prediction. Starting with a research question allows for open-ended exploration and helps uncover patterns, themes, and variables that might later inform a hypothesis. A research question such as “How do mainstream news outlets differ in their coverage of political events?” provides a flexible foundation for examining tone, language, source selection, and framing techniques. It encourages a comparative approach and invites both qualitative and quantitative methods, such as content analysis or sentiment scoring. This exploratory phase is essential for identifying the subtle mechanisms through which bias operates and for understanding how audiences interpret and respond to these differences. Beginning with a hypothesis would require a more defined stance, such as “Right-leaning news outlets use more emotionally charged language than left-leaning ones.” While this could be tested, it assumes a level of familiarity and certainty that I do not yet possess. By starting with a question, I can remain open to unexpected findings and avoid prematurely narrowing the scope of my research. This approach supports a deeper, more nuanced understanding of news bias and its implications for public discourse and media literacy.
+
+<!-- RESPONSE-END -->
+
+---
+
+## Word Count & Range Check
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+get_response_text <- function() {
+  f <- knitr::current_input()
+  if (is.null(f) || !file.exists(f)) return("")
+  x <- readLines(f, warn = FALSE)
+  # Find the lines that EXACTLY match the start/end markers
+  s <- grep("^<!-- RESPONSE-START -->$", x)
+  e <- grep("^<!-- RESPONSE-END -->$", x)
+  if (length(s) != 1 || length(e) != 1 || e <= s) return("")
+  paste(x[(s + 1L):(e - 1L)], collapse = "\n")
+}
+count_words <- function(txt) {
+  # Remove code blocks and inline code before counting
+  txt <- gsub("```[\\s\\S]*?```", " ", txt, perl = TRUE)
+  txt <- gsub("`[^`]*`", " ", txt, perl = TRUE)
+  # Keep letters, numbers, spaces, hyphens, and apostrophes
+  txt <- gsub("[^\\p{L}\\p{N}\\s'-]", " ", txt, perl = TRUE)
+  # Split by whitespace and count non-empty words
+  words <- unlist(strsplit(txt, "\\s+", perl = TRUE))
+  words <- words[nzchar(words)]
+  length(words)
+}
+txt <- get_response_text()
+n <- count_words(txt)
+minw <- as.integer(params$word_min)
+maxw <- as.integer(params$word_max)
+in_range <- n >= minw && n <= maxw
+cat(sprintf("**Word count:** %d  \n", n))
+cat(sprintf("**Required range (%s):** %d–%d words  \n",
+            toupper(params$course), minw, maxw))
+cat(if (in_range) "**Status:** ✅ In range\n" else "**Status:** ❌ Out of range\n")
+```
